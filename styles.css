@@ -1,0 +1,166 @@
+:root {
+  color-scheme: light;
+  --bg: #f3efe6;
+  --panel: #fffdf8;
+  --border: #d6cfbe;
+  --text: #2b2418;
+  --muted: #6f6657;
+  --snake: #2f6b3b;
+  --snake-head: #214d2a;
+  --food: #b7472a;
+  --cell: #e8e2d3;
+  --button: #e5dcc9;
+  --button-active: #d7ccb4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.game-shell {
+  width: min(100%, 480px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 14px 36px rgba(43, 36, 24, 0.08);
+}
+
+.status-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.label,
+.value {
+  margin: 0;
+}
+
+.label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.value {
+  margin-top: 4px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.board-wrap {
+  position: relative;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 4px;
+  aspect-ratio: 1;
+  width: 100%;
+  padding: 4px;
+  border-radius: 12px;
+  background: #d9d1be;
+}
+
+.cell {
+  background: var(--cell);
+  border-radius: 4px;
+}
+
+.cell.snake {
+  background: var(--snake);
+}
+
+.cell.head {
+  background: var(--snake-head);
+}
+
+.cell.food {
+  background: var(--food);
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(255, 253, 248, 0.86);
+  border-radius: 12px;
+  z-index: 1;
+}
+
+.message[hidden] {
+  display: none;
+}
+
+.message p {
+  margin: 0;
+  color: var(--text);
+}
+
+.controls-panel,
+.touch-controls,
+.middle-row {
+  display: flex;
+  gap: 12px;
+}
+
+.controls-panel {
+  margin-top: 16px;
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--button);
+  cursor: pointer;
+}
+
+button:active {
+  background: var(--button-active);
+}
+
+.primary {
+  font-weight: 700;
+}
+
+.touch-controls {
+  margin-top: 16px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.touch-controls button {
+  min-width: 56px;
+}
+
+@media (min-width: 720px) {
+  .touch-controls {
+    display: none;
+  }
+}
